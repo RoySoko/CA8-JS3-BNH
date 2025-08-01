@@ -25,7 +25,6 @@
     }
     playerName = playerName.trim();
     if (playerName === '') {
-      
       document.getElementById('result').innerHTML = 'Invalid Entry\nPlease Press F5 to Play Again.';
       throw new Error('Invalid name entry.');
     }
@@ -90,9 +89,10 @@
         `${outcome}`;
 
       console.log(message);
+      alert(message);
       resultDiv.innerHTML = message;
 
-      //  Ask if they want to play again
+      // Ask if they want to play again
       let again = prompt(`${playerName}, would you like to play again, Yes or No?`);
       if (again === null) {
         // Cancel at replay prompt
@@ -115,4 +115,3 @@
   </script>
 </body>
 </html>
-
