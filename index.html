@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Amanda Sokolowski">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bear Ninja Hunter</title>
+  <style>
+    body { font-family: sans-serif; padding: 1rem; }
+    #result { white-space: pre-wrap; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Bear Ninja Hunter</h1>
+  <div id="result"></div>
+
+  <script type="text/javascript">
+    // Ask for the player's name
+    let playerName = prompt('Welcome to Bear Hunter Ninja! Please enter your name to get started:');
+    if (playerName === null) {
+      // Cancelled at name prompt
+      document.getElementById('result').innerHTML = 'Please Press F5 to Play Again.';
+      // Stop 
+      throw new Error('Game cancelled by user.');
+    }
+    playerName = playerName.trim();
+    if (playerName === '') {
+      
+      document.getElementById('result').innerHTML = 'Invalid Entry\nPlease Press F5 to Play Again.';
+      throw new Error('Invalid name entry.');
+    }
+
+    // Greet the player
+    alert(`Hi ${playerName}! Let's Play!!`);
+
+    // Prepare page element and choices array
+    const resultDiv = document.getElementById('result');
+    const choices = ['Bear', 'Ninja', 'Hunter'];
+
+    // Main game loop
+    while (true) {
+      // Prompt player's choice
+      let rawChoice = prompt('Who are you: Bear, Ninja, or Hunter?');
+      if (rawChoice === null) {
+        // Cancelled choice prompt
+        resultDiv.innerHTML = 'Please Press F5 to Play Again.';
+        break;
+      }
+      rawChoice = rawChoice.trim();
+      if (rawChoice === '') {
+        // Empty input
+        resultDiv.innerHTML = 'Invalid Entry\nPlease Press F5 to Play Again.';
+        break;
+      }
+
+      // Forced case
+      const lower = rawChoice.toLowerCase();
+      let playerChoice;
+      if (lower === 'bear' || lower === 'ninja' || lower === 'hunter') {
+        // Capitalize first letter
+        playerChoice = lower.charAt(0).toUpperCase() + lower.slice(1);
+      } else {
+        // Invalid word
+        resultDiv.innerHTML = 'Invalid Entry\nPlease Press F5 to Play Again.';
+        break;
+      }
+
+      // Randomize computer choice
+      const randoms = Math.floor(Math.random() * choices.length);
+      const computerChoice = choices[randoms];
+
+      // Determine outcome
+      let outcome;
+      if (playerChoice === computerChoice) {
+        outcome = "It's a tie!";
+      } else if (
+        (playerChoice === 'Bear'   && computerChoice === 'Ninja') ||
+        (playerChoice === 'Ninja' && computerChoice === 'Hunter') ||
+        (playerChoice === 'Hunter' && computerChoice === 'Bear')
+      ) {
+        outcome = 'You Win!!';
+      } else {
+        outcome = 'You Lose!!';
+      }
+
+      // display the message
+      const message =
+        `${playerName}, you chose ${playerChoice}!\n` +
+        `The computer chose ${computerChoice}!\n` +
+        `${outcome}`;
+
+      console.log(message);
+      resultDiv.innerHTML = message;
+
+      //  Ask if they want to play again
+      let again = prompt(`${playerName}, would you like to play again, Yes or No?`);
+      if (again === null) {
+        // Cancel at replay prompt
+        resultDiv.innerHTML = 'Please Press F5 to Play Again.';
+        break;
+      }
+      again = again.trim().toLowerCase();
+      if (again === 'yes') {
+        // restart loop
+        continue;
+      } else if (again === 'no') {
+        // exit
+        break;
+      } else {
+        // invalid replay answer
+        resultDiv.innerHTML = 'Invalid Entry\nPlease Press F5 to Play Again.';
+        break;
+      }
+    }
+  </script>
+</body>
+</html>
+
